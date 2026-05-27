@@ -1,0 +1,165 @@
+@page
+@model Web.Pages.ProductosUsuario.IndexModel
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<section class="azura-section pb-0">
+    <div class="text-center mb-4">
+        <img src="~/img/logo-azura.png" alt="Azura Boutique" style="width:110px;" class="mb-3" />
+        <h1 class="section-title mb-1">Catálogo de Productos</h1>
+        <p class="hero-subtitle" style="font-size:1.2rem; margin-bottom:0;">Explora nuestras categorías y encuentra piezas para tu estilo.</p>
+    </div>
+</section>
+
+<section class="azura-section">
+    <div class="product-card p-4">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Buscar producto</label>
+                <input type="text" class="form-control" name="Buscar" value="@Model.Buscar" placeholder="Nombre o descripción" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Filtrar por categoría</label>
+                <select class="form-select" name="TipoSeleccionado">
+                    <option value="">Todas las categorías</option>
+                    @foreach (var tipo in Model.TiposProducto)
+                    {
+                        if (Model.TipoSeleccionado == tipo.id)
+                        {
+                            <option value="@tipo.id" selected>@tipo.nombre</option>
+                        }
+                        else
+                        {
+                            <option value="@tipo.id">@tipo.nombre</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="azura-btn azura-btn-primary" style="min-width:140px; padding:10px 20px; font-size:1rem;">Filtrar</button>
+                <a asp-page="./Index" class="azura-btn azura-btn-secondary" style="min-width:140px; padding:10px 20px; font-size:1rem;">Limpiar</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@if (Model.HayFiltros)
+{
+    <section class="azura-section">
+        <h2 class="section-title" style="font-size:2.3rem;">Resultados de búsqueda</h2>
+
+        @if (Model.ProductosFiltrados.Any())
+        {
+            <div class="row g-4 mt-2">
+                @foreach (var producto in Model.ProductosFiltrados)
+                {
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="product-card h-100 d-flex flex-column">
+                            <img src="~/img/banner3.png" alt="@producto.descripcion" class="product-img" />
+                            <h3>@producto.descripcion</h3>
+                            <p class="mb-2"><strong>Categoría:</strong> @(producto.tipoProducto ?? "Sin categoría")</p>
+                            <p class="mb-3"><strong>Disponibles:</strong> @producto.stock</p>
+                            <span class="product-price mb-3">?@producto.precio.ToString("N2")</span>
+                            <div class="mt-auto d-grid gap-2">
+                                <a asp-page="/Carrito/AgregarCarrito"
+                                   asp-route-idProducto="@producto.id"
+                                   class="btn btn-outline-primary">
+                                    Agregar al carrito
+                                </a>
+                                <a asp-page="./DetalleProducto" asp-route-id="@producto.id" class="btn btn-primary">Detalle del producto</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="product-card mt-3">
+                <p class="mb-0">No se encontraron productos con los filtros seleccionados.</p>
+            </div>
+        }
+    </section>
+}
+
+<section class="azura-section">
+    <h2 class="section-title">Productos por categoría</h2>
+
+    @if (!Model.CategoriasConProductos.Any())
+    {
+        <div class="product-card mt-3 text-center">
+            <p class="mb-0">No hay productos activos para mostrar en este momento.</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var categoria in Model.CategoriasConProductos)
+        {
+            var carouselId = $"carousel-tipo-{categoria.IdTipoProducto}";
+            var grupos = categoria.Productos.Chunk(3).ToList();
+
+            <div class="product-card mb-4 p-4">
+                <div class="d-flex flex-column flex-md-row align-items-center gap-3 mb-3">
+                    <img src="@categoria.ImagenCategoria" alt="@categoria.NombreTipoProducto" style="width:90px; height:90px; object-fit:cover; border-radius:16px;" />
+                    <div>
+                        <h3 class="mb-1 text-md-start">@categoria.NombreTipoProducto</h3>
+                        <p class="mb-0 text-md-start">@categoria.Productos.Count producto(s) disponibles.</p>
+                    </div>
+                </div>
+
+                <div id="@carouselId" class="carousel slide" data-bs-ride="carousel">
+                    @if (grupos.Count > 1)
+                    {
+                        <div class="carousel-indicators mb-0" style="position:static;">
+                            @for (var i = 0; i < grupos.Count; i++)
+                            {
+                                <button type="button" data-bs-target="#@carouselId" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")"></button>
+                            }
+                        </div>
+                    }
+
+                    <div class="carousel-inner">
+                        @for (var i = 0; i < grupos.Count; i++)
+                        {
+                            var grupo = grupos[i];
+                            <div class="carousel-item @(i == 0 ? "active" : "")">
+                                <div class="row g-3 mt-1">
+                                    @foreach (var producto in grupo)
+                                    {
+                                        <div class="col-lg-4 col-md-6">
+                                            <div class="product-card h-100 d-flex flex-column">
+                                                <img src="~/img/banner1.png" alt="@producto.descripcion" class="product-img" />
+                                                <h3>@producto.descripcion</h3>
+                                                <p class="mb-2"><strong>Stock:</strong> @producto.stock</p>
+                                                <span class="product-price mb-3">?@producto.precio.ToString("N2")</span>
+                                                <div class="mt-auto d-grid gap-2">
+                                                    <a asp-page="/Carrito/AgregarCarrito"
+                                                       asp-route-idProducto="@producto.id"
+                                                       class="btn btn-outline-primary">
+                                                        Agregar al carrito
+                                                    </a>
+                                                    <a asp-page="./DetalleProducto" asp-route-id="@producto.id" class="btn btn-primary">Detalle del producto</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    @if (grupos.Count > 1)
+                    {
+                        <button class="carousel-control-prev" type="button" data-bs-target="#@carouselId" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#@carouselId" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    }
+                </div>
+            </div>
+        }
+    }
+</section>

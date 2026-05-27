@@ -1,0 +1,79 @@
+@page
+@model Web.Pages.Seguridad.RegistroModel
+@{
+    ViewData["Title"] = "Registro";
+}
+
+<div class="usuarios-wrapper">
+    <div class="form-card">
+        <div class="form-header">
+            <h2 class="form-title">
+                <span class="form-title-icon">✎</span> Crear Cuenta
+            </h2>
+        </div>
+
+        <form method="post" class="usuario-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger validation-summary-custom"></div>
+
+            @if (TempData["MensajeError"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["MensajeError"]
+                </div>
+            }
+
+            <div class="form-grid">
+                <div class="form-group-custom">
+                    <label asp-for="Usuario.nombre" class="form-label-custom">Nombre <span>*</span></label>
+                    <input asp-for="Usuario.nombre" class="form-control input-custom" />
+                    <span asp-validation-for="Usuario.nombre" class="text-danger mt-1"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="Usuario.primerApellido" class="form-label-custom">Primer Apellido <span>*</span></label>
+                    <input asp-for="Usuario.primerApellido" class="form-control input-custom" />
+                    <span asp-validation-for="Usuario.primerApellido" class="text-danger mt-1"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="Usuario.segundoApellido" class="form-label-custom">Segundo Apellido <span>*</span></label>
+                    <input asp-for="Usuario.segundoApellido" class="form-control input-custom" />
+                    <span asp-validation-for="Usuario.segundoApellido" class="text-danger mt-1"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="Usuario.telefono" class="form-label-custom">Teléfono <span>*</span></label>
+                    <input asp-for="Usuario.telefono" class="form-control input-custom" />
+                    <span asp-validation-for="Usuario.telefono" class="text-danger mt-1"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="Usuario.correo" class="form-label-custom">Correo <span>*</span></label>
+                    <input asp-for="Usuario.correo" class="form-control input-custom" type="email" />
+                    <span asp-validation-for="Usuario.correo" class="text-danger mt-1"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label asp-for="Usuario.contrasena" class="form-label-custom">Contraseña <span>*</span></label>
+                    <input asp-for="Usuario.contrasena" class="form-control input-custom" type="password" />
+                    <span asp-validation-for="Usuario.contrasena" class="text-danger mt-1"></span>
+                </div>
+
+                <div class="form-group-custom form-group-full">
+                    <label asp-for="Usuario.direccion" class="form-label-custom">Dirección <span>*</span></label>
+                    <textarea asp-for="Usuario.direccion" class="form-control input-custom" rows="3"></textarea>
+                    <span asp-validation-for="Usuario.direccion" class="text-danger mt-1"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a asp-page="/Seguridad/Login" class="btn btn-cancelar">Cancelar</a>
+                <button type="submit" class="btn btn-guardar">Registrarse</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,86 @@
+﻿@page
+@model Web.Pages.Usuarios.AgregarUsuarioModel
+@{
+}
+
+<div class="usuarios-wrapper">
+    <div class="form-card">
+        <div class="form-header">
+            <h1 class="form-title">
+                <span class="form-title-icon">+</span>
+                Nuevo Usuario
+            </h1>
+        </div>
+
+        <form method="post" class="usuario-form">
+            <div class="form-grid">
+                <div class="form-group-custom">
+                    <label class="form-label-custom" asp-for="usuario.nombre">
+                        Nombre <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuario.nombre" placeholder="Ricardo" />
+                    <span class="text-danger" asp-validation-for="usuario.nombre"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom" asp-for="usuario.primerApellido">
+                        Primer Apellido <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuario.primerApellido" placeholder="Rojas" />
+                    <span class="text-danger" asp-validation-for="usuario.primerApellido"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom" asp-for="usuario.segundoApellido">
+                        Segundo Apellido <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuario.segundoApellido" placeholder="Villalobos" />
+                    <span class="text-danger" asp-validation-for="usuario.segundoApellido"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom" asp-for="usuario.telefono">
+                        Teléfono <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuario.telefono" placeholder="8888-8888" />
+                    <span class="text-danger" asp-validation-for="usuario.telefono"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom" asp-for="usuario.correo">
+                        Correo <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuario.correo" placeholder="usuario@correo.com" />
+                    <span class="text-danger" asp-validation-for="usuario.correo"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom" asp-for="usuario.idTipoUsuario">
+                        Tipo de Usuario <span>*</span>
+                    </label>
+                    <select asp-for="usuario.idTipoUsuario" class="form-select form-select-lg input-custom" asp-items="Model.tiposUsuario">
+                        <option value="">-- Seleccione un tipo de usuario --</option>
+                    </select>
+                    <span class="text-danger" asp-validation-for="usuario.idTipoUsuario"></span>
+                </div>
+
+                <div class="form-group-custom form-group-full">
+                    <label class="form-label-custom" asp-for="usuario.direccion">
+                        Dirección <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuario.direccion" placeholder="San José, Costa Rica" />
+                    <span class="text-danger" asp-validation-for="usuario.direccion"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn-cancelar" asp-page="./IndexUsuarios">← Cancelar</a>
+                <button type="submit" class="btn btn-guardar">✅ Crear Usuario</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

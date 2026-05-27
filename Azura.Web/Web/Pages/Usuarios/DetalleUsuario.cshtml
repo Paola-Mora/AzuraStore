@@ -1,0 +1,59 @@
+@page
+@model Web.Pages.Usuarios.DetalleUsuarioModel
+@{
+    ViewData["Title"] = "Detalle de Usuario";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">Detalle de Usuario</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <strong>Nombre Completo:</strong>
+                            <p>@Model.item.nombre @Model.item.primerApellido @Model.item.segundoApellido</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong>Correo Electrónico:</strong>
+                            <p>@Model.item.correo</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong>Teléfono:</strong>
+                            <p>@Model.item.telefono</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong>Dirección:</strong>
+                            <p>@Model.item.direccion</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong>Tipo de Usuario:</strong>
+                            <p>@Model.item.tipoUsuario</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <strong>Estado:</strong>
+                            <p>
+                                @if (Model.item.idEstado == 1)
+                                {
+                                    <span class="badge bg-success">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Inactivo</span>
+                                }
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-end">
+                        <a asp-page="./EditarUsuario" asp-route-id="@Model.item.id" class="btn btn-warning">Editar</a>
+                        <a asp-page="./IndexUsuarios" class="btn btn-secondary">Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

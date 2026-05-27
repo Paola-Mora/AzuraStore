@@ -1,0 +1,19 @@
+@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    <div class="autenticacion d-flex align-items-center gap-2 ms-4">
+        <span class="usuario-nombre">@User.Identity.Name</span>
+
+        <form method="post" asp-page="/Seguridad/Logout" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-outline-danger">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+}
+else
+{
+    <div class="autenticacion d-flex gap-2">
+        <a class="btn btn-sm btn-outline-primary" asp-page="/Seguridad/Login">Iniciar sesión</a>
+        <a class="btn btn-sm btn-primary" asp-page="/Seguridad/Registro">Registrarse</a>
+    </div>
+}

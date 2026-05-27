@@ -1,0 +1,45 @@
+﻿@page
+@model Web.Pages.Producto.EliminarProductoModel
+@{
+}
+<h1 class="text-center mb-4">Eliminar Producto</h1>
+
+<div class="container">
+	<div class="text-center">
+		<h2>¿Estás seguro de que deseas eliminar este producto?</h2>
+	</div>
+
+	@if (!ViewData.ModelState.IsValid)
+	{
+		<div class="alert alert-danger alert-dismissible fade show" role="alert">
+			<strong>Error:</strong>
+			@foreach (var modelState in ViewData.ModelState.Values)
+			{
+				@foreach (var error in modelState.Errors)
+				{
+					<div>@error.ErrorMessage</div>
+				}
+			}
+			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+		</div>
+	}
+
+	<div class="col-md-6 mx-auto">
+		<form method="post">
+			<p><strong>Descripción:</strong> @Model.item.descripcion</p>
+			<p><strong>Precio:</strong> @("₡" + Model.item.precio.ToString("N2"))</p>
+			<p><strong>Stock:</strong> @Model.item.stock</p>
+			<p><strong>Tipo:</strong> @Model.item.tipoProducto</p>
+			<p><strong>Estado:</strong> @Model.item.estado</p>
+
+			<div class="mt-3">
+				<a class="btn btn-secondary" asp-page="./Index">Cancelar</a>
+				<button type="submit" class="btn btn-danger">Eliminar</button>
+			</div>
+
+			<input type="hidden" asp-for="item.id" />
+
+		</form>
+
+	</div>
+</div>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Azura Boutique</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Web.styles.css" asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="azura-background">
+        <div class="side-lines left-lines">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="side-lines right-lines">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="side-dots left-dots">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="side-dots right-dots">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <header class="azura-header">
+            <nav class="azura-navbar navbar navbar-expand-md">
+                <div class="container-fluid px-4">
+                    <a class="azura-brand" asp-area="" asp-page="/Index">
+                        Azura Boutique
+                    </a>
+
+                    <button class="navbar-toggler custom-toggler d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                            aria-controls="mainMenu" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse justify-content-end" id="mainMenu">
+                        <ul class="navbar-nav azura-menu">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Index">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/Privacy">Nosotros</a>
+                            </li>
+                            @if (User.Identity != null && User.Identity.IsAuthenticated)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="" asp-page="/Pedidos/MisPedidos">Mis Pedidos</a>
+                                </li>
+                                @if (User.IsInRole("Administrador"))
+                                {
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            Administración
+                                        </a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" asp-page="/Usuarios/IndexUsuarios">Gestión Usuarios</a></li>
+                                            <li><a class="dropdown-item" asp-page="/Producto/Index">Gestión Productos</a></li>
+                                        </ul>
+                                    </li>
+                                }
+                            }
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-page="/ProductosUsuario/Index">Productos</a>
+                            </li>
+                        </ul>
+                        <div class="align-content-end navbar-nav text-uppercase">@await Html.PartialAsync("_AutenticacionParcial")</div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="azura-main">
+            @RenderBody()
+        </main>
+
+        <footer class="azura-footer">
+            <p>&copy; 2026 - Azura Boutique</p>
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

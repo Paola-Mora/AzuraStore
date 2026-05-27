@@ -1,0 +1,33 @@
+@page
+@model Web.Pages.Usuarios.EliminarUsuarioModel
+@{
+    ViewData["Title"] = "Confirmar Cambio de Estado";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header @(Model.item.idEstado == 1 ? "bg-danger" : "bg-success") text-white">
+                    <h4 class="mb-0">@(Model.item.idEstado == 1 ? "Desactivar" : "Activar") Usuario</h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">¿Estás seguro de que deseas @(Model.item.idEstado == 1 ? "desactivar" : "activar") a este usuario?</h5>
+                    <p class="card-text">
+                        <strong>Nombre:</strong> @Model.item.nombre @Model.item.primerApellido<br />
+                        <strong>Correo:</strong> @Model.item.correo<br />
+                        <strong>Estado Actual:</strong> @(Model.item.idEstado == 1 ? "Activo" : "Inactivo")
+                    </p>
+
+                    <form method="post">
+                        <input type="hidden" asp-for="item.id" />
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-page="./IndexUsuarios" class="btn btn-secondary">Cancelar</a>
+                            <button type="submit" class="btn @(Model.item.idEstado == 1 ? "btn-danger" : "btn-success")">Confirmar @(Model.item.idEstado == 1 ? "Desactivación" : "Activación")</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

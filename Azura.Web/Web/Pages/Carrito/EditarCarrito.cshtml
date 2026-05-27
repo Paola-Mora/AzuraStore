@@ -1,0 +1,40 @@
+﻿@page
+@model Web.Pages.Carrito.EditarCarritoModel
+@{
+}
+<h1 class="text-center mb-4">Editar Carrito</h1>
+
+<div class="container">
+	<div class="col-md-6 mx-auto">
+
+		<form method="post">
+
+			<input type="hidden" asp-for="item.id" />
+			<input type="hidden" asp-for="item.idUsuario" />
+			<input type="hidden" asp-for="item.idProducto" />
+
+			<div class="mb-3">
+				<p><strong>Producto:</strong> @Model.item.descripcion</p>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label">Cantidad</label>
+				<input asp-for="item.cantidad" class="form-control" />
+				<span class="text-danger" asp-validation-for="item.cantidad"></span>
+			</div>
+
+
+			<div class="mt-3 text-center">
+				<a class="btn btn-secondary" asp-page="./IndexCarrito">Cancelar</a>
+				<button type="submit" class="btn btn-success">Guardar</button>
+			</div>
+
+		</form>
+	</div>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

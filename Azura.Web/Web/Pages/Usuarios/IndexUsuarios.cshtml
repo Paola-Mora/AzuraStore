@@ -1,0 +1,65 @@
+﻿@page
+@model Web.Pages.Usuarios.IndexUsuariosModel
+@{
+}
+
+<div class="usuarios-wrapper">
+    <div class="usuarios-header">
+        <h1 class="usuarios-titulo">Listado de Usuarios</h1>
+        <a class="btn btn-primary btn-agregar-usuario" asp-page="./AgregarUsuario">Agregar Usuario</a>
+    </div>
+
+    <div class="tabla-usuarios-contenedor">
+        <table class="table table-striped table-hover align-middle text-center">
+            <thead>
+                <tr>
+                    <th class="text-start">Nombre</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Tipo Usuario</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.usuarios != null)
+                {
+                    @foreach (var usuario in Model.usuarios)
+                    {
+                        <tr>
+                            <td class="text-start">
+                                @usuario.nombre @usuario.primerApellido @usuario.segundoApellido
+                            </td>
+                            <td>@usuario.telefono</td>
+                            <td>@usuario.correo</td>
+                            <td>@usuario.tipoUsuario</td>
+                            <td>
+                                @if (usuario.idEstado == 1)
+                                {
+                                    <span class="badge bg-success">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Inactivo</span>
+                                }
+                            </td>
+                            <td>
+                                <a class="btn btn-info btn-sm" asp-page="./DetalleUsuario" asp-route-id="@usuario.id">Detalle</a>
+                                <a class="btn btn-warning btn-sm" asp-page="./EditarUsuario" asp-route-id="@usuario.id">Editar</a>
+
+                                @if (usuario.idEstado == 1)
+                                {
+                                    <a class="btn btn-danger btn-sm" asp-page="./EliminarUsuario" asp-route-id="@usuario.id">Desactivar</a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-success btn-sm" asp-page="./EliminarUsuario" asp-route-id="@usuario.id">Activar</a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

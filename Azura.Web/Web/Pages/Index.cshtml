@@ -1,0 +1,161 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hero-azura">
+    <div class="hero-logo-box">
+        <img src="~/img/logo-azura.png" alt="Azura Boutique" class="hero-logo-img" />
+    </div>
+
+    <h1 class="hero-title">Moda elegante para cada ocasión</h1>
+
+    <p class="hero-subtitle">
+        Descubre productos y accesorios seleccionados para resaltar tu estilo con elegancia,
+        frescura y personalidad
+    </p>
+
+</section>
+
+<section class="azura-carousel-section">
+    <div id="azuraCarousel" class="carousel slide azura-carousel" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#azuraCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#azuraCarousel" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#azuraCarousel" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner rounded-4 overflow-hidden shadow">
+            <div class="carousel-item active">
+                <img src="~/img/banner1.png" class="d-block w-100 carousel-img" alt="Colección destacada 1">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Nueva colección</h5>
+                    <p>Diseños pensados para acompañarte con estilo en tu día a día</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="~/img/banner2.png" class="d-block w-100 carousel-img2" alt="Colección destacada 2">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Elegancia y comodidad</h5>
+                    <p>Productos versátiles para lucir bien en cualquier momento</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="~/img/banner3.png" class="d-block w-100 carousel-img" alt="Colección destacada 3">
+                <div class="carousel-caption d-none d-md-block">
+                    <h5>Tu estilo, tu esencia</h5>
+                    <p>Encuentra piezas que expresen tu personalidad</p>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#azuraCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#azuraCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</section>
+
+<section id="categorias" class="azura-section">
+    <h2 class="section-title">Categorías Más Solicitadas</h2>
+    <div class="row g-4 mt-2">
+        <div class="col-md-3 col-sm-6">
+            <div class="category-card">
+                <img src="~/img/categoria-vestidos.png" alt="Vestidos" class="category-img" />
+                <h3>Vestidos</h3>
+                <p>Diseños elegantes para ocasiones especiales y uso diario</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="category-card">
+                <img src="~/img/categoria-blusas.png" alt="Blusas" class="category-img" />
+                <h3>Blusas</h3>
+                <p>Opciones modernas, frescas y fáciles de combinar</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="category-card">
+                <img src="~/img/categoria-pantalones.png" alt="Pantalones" class="category-img" />
+                <h3>Pantalones</h3>
+                <p>Comodidad y estilo en productos versátiles para cualquier ocasión</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="category-card">
+                <img src="~/img/categoria-accesorios.png" alt="Accesorios" class="category-img" />
+                <h3>Accesorios</h3>
+                <p>Detalles que complementan y elevan tu outfit</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="catalogo" class="azura-section">
+    <h2 class="section-title">Últimos agregados</h2>
+    <div class="row g-4 mt-2">
+        @if (Model.UltimosAgregados.Any())
+        {
+            @foreach (var producto in Model.UltimosAgregados)
+            {
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <img src="~/img/banner1.png" alt="@producto.descripcion" class="product-img" />
+                        <h3>@producto.descripcion</h3>
+                        <p>@(producto.tipoProducto ?? "Producto de temporada")</p>
+                        <span class="product-price">₡@producto.precio.ToString("N2")</span>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="product-card">
+                    <h3>Sin productos disponibles</h3>
+                    <p>Pronto tendremos más opciones para ti.</p>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="azura-benefits azura-section">
+    <h2 class="section-title">¿Por qué elegir Azura Boutique?</h2>
+    <div class="row g-4 mt-2">
+        <div class="col-md-3 col-sm-6">
+            <div class="benefit-card">
+                <h3>Calidad</h3>
+                <p>Seleccionamos productos con atención al detalle y buen acabado</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="benefit-card">
+                <h3>Estilo</h3>
+                <p>Diseños pensados para realzar tu esencia y personalidad</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="benefit-card">
+                <h3>Comodidad</h3>
+                <p>Moda que no solo luce bien, sino que también te hace sentir bien</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="benefit-card">
+                <h3>Atención</h3>
+                <p>Queremos brindarte una experiencia agradable y cercana</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="azura-banner-final">
+    <h2>Descubre piezas únicas para renovar tu estilo</h2>
+    <p>
+        Explora nuestras colecciones y encuentra productos que combinen contigo.
+    </p>
+    <a href="#catalogo" class="azura-btn azura-btn-primary">Comprar ahora</a>
+</section>

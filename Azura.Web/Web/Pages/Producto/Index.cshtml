@@ -1,0 +1,61 @@
+﻿@page
+@model Web.Pages.Producto.IndexModel
+@{
+}
+<h1>Listado de Productos</h1>
+
+<div class="container">
+    <div class="text-end mb-3">
+        <a class="btn btn-primary" asp-page="./AgregarProducto">Agregar Producto</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Descripción</th>
+                    <th>Tipo Producto</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Estado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.productos != null && Model.productos.Any())
+                {
+                    @foreach (var producto in Model.productos)
+                    {
+                        <tr>
+                            <td>@producto.descripcion</td>
+                            <td>@producto.tipoProducto</td>
+                            <td>@("₡" + producto.precio.ToString("N2"))</td>
+                            <td>@producto.stock</td>
+                            <td>
+                                @if (producto.idEstado == 1)
+                                {
+                                    <span class="badge bg-success">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Inactivo</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <a class="btn btn-info btn-sm" asp-page="./DetalleProducto" asp-route-id="@producto.id">Detalle</a>
+                                <a class="btn btn-warning btn-sm" asp-page="./EditarProducto" asp-route-id="@producto.id">Editar</a>
+                                <a class="btn btn-danger btn-sm" asp-page="./EliminarProducto" asp-route-id="@producto.id">Eliminar</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center">No hay productos disponibles.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

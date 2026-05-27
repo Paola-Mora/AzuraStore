@@ -1,0 +1,108 @@
+@model Web.Pages.Producto.AgregarProductoModel
+
+<div class="modal fade" id="modalCrearTipoProducto" tabindex="-1" aria-labelledby="modalCrearTipoProductoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalCrearTipoProductoLabel">Crear tipo de producto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div id="crearTipoProductoMensaje" class="alert d-none" role="alert"></div>
+
+                <form id="formCrearTipoProducto" method="post" asp-page-handler="CrearTipoProducto">
+                    <div class="mb-3">
+                        <label asp-for="NuevoTipoProducto.nombre" class="form-label">Nombre</label>
+                        <input asp-for="NuevoTipoProducto.nombre" class="form-control" placeholder="Ingrese el nombre del tipo de producto" />
+                        <span class="text-danger" asp-validation-for="NuevoTipoProducto.nombre"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-success">Crear</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const formCrearTipo = document.getElementById('formCrearTipoProducto');
+        const comboTipos = document.getElementById('item_idTipoProducto');
+        const modalElement = document.getElementById('modalCrearTipoProducto');
+        const mensaje = document.getElementById('crearTipoProductoMensaje');
+
+        if (!formCrearTipo || !comboTipos || !modalElement) {
+            return;
+        }
+
+        // Mover el modal al body para que no quede atrapado en el stacking context del layout.
+        if (modalElement.parentElement !== document.body) {
+            document.body.appendChild(modalElement);
+        }
+
+        const modalBootstrap = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+        function mostrarMensaje(texto, esError) {
+            mensaje.classList.remove('d-none', 'alert-success', 'alert-danger');
+            mensaje.classList.add(esError ? 'alert-danger' : 'alert-success');
+            mensaje.textContent = texto;
+        }
+
+        function limpiarMensaje() {
+            mensaje.classList.add('d-none');
+            mensaje.textContent = '';
+            mensaje.classList.remove('alert-success', 'alert-danger');
+        }
+
+        modalElement.addEventListener('hidden.bs.modal', function () {
+            formCrearTipo.reset();
+            limpiarMensaje();
+        });
+
+        formCrearTipo.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            limpiarMensaje();
+
+            const formData = new FormData(formCrearTipo);
+            const nombre = (formData.get('NuevoTipoProducto.nombre') || '').toString().trim();
+            if (!nombre) {
+                mostrarMensaje('El nombre del tipo de producto es requerido.', true);
+                return;
+            }
+
+            try {
+                const respuesta = await fetch(formCrearTipo.action, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await respuesta.json();
+
+                if (!respuesta.ok || !data.ok) {
+                    mostrarMensaje(data.message || 'No se pudo crear el tipo de producto.', true);
+                    return;
+                }
+
+                const id = data.id;
+                const nombreTipo = data.nombre;
+
+                if (id && nombreTipo) {
+                    let opcion = Array.from(comboTipos.options).find(o => o.value === id.toString());
+                    if (!opcion) {
+                        opcion = new Option(nombreTipo, id, true, true);
+                        comboTipos.add(opcion);
+                    } else {
+                        opcion.selected = true;
+                    }
+                }
+
+                modalBootstrap.hide();
+            } catch {
+                mostrarMensaje('Ocurrió un error al crear el tipo de producto.', true);
+            }
+        });
+    });
+</script>

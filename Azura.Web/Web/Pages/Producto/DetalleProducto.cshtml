@@ -1,0 +1,54 @@
+@page "{id:int}"
+@model Web.Pages.Producto.DetalleProductoModel
+@{
+    ViewData["Title"] = "Detalle del producto";
+}
+
+<section class="azura-section">
+    <div class="text-center mb-4">
+        <h1 class="section-title mb-2">Detalle del producto</h1>
+        <p class="hero-subtitle" style="font-size:1.1rem; margin-bottom:0;">Información completa del producto seleccionado.</p>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+        <div class="col-lg-5">
+            <div class="product-card h-100 d-flex align-items-center justify-content-center">
+                <img src="~/img/banner2.png" alt="@Model.Producto.descripcion" class="img-fluid rounded-4" style="max-height:360px; object-fit:cover;" />
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="product-card h-100 text-start p-4">
+                <h2 class="mb-3" style="font-family:'Cormorant Garamond', serif; color:#203864;">@Model.Producto.descripcion</h2>
+
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>ID:</strong></p>
+                        <p class="mb-0">@Model.Producto.id</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Categoría:</strong></p>
+                        <p class="mb-0">@(Model.Producto.tipoProducto ?? "Sin categoría")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Precio:</strong></p>
+                        <p class="mb-0">?@Model.Producto.precio.ToString("N2")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Stock disponible:</strong></p>
+                        <p class="mb-0">@Model.Producto.stock</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Estado:</strong></p>
+                        <p class="mb-0">@(Model.Producto.idEstado == 1 ? "Activo" : "Inactivo")</p>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a asp-page="./EditarProducto" asp-route-id="@Model.Producto.id" class="btn btn-outline-primary">Editar</a>
+                    <a asp-page="./Index" class="btn btn-primary">Volver al listado</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

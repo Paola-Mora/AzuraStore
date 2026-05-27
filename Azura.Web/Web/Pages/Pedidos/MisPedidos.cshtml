@@ -1,0 +1,87 @@
+@page
+@model Web.Pages.Pedidos.MisPedidosModel
+@{
+    ViewData["Title"] = "Mis Pedidos";
+}
+
+<div class="usuarios-wrapper">
+    <div class="usuarios-header">
+        <h1 class="usuarios-titulo">Mis Pedidos</h1>
+    </div>
+
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Mensaje"]
+        </div>
+    }
+    @if (TempData["MensajeError"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["MensajeError"]
+        </div>
+    }
+
+    <div class="tabla-usuarios-contenedor">
+        @if (Model.Pedidos != null && Model.Pedidos.Any())
+        {
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>N° Pedido</th>
+                        <th>Fecha</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var pedido in Model.Pedidos)
+                    {
+                        <tr>
+                            <td>#@pedido.id</td>
+                            <td>@pedido.fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>$@pedido.total.ToString("N2")</td>
+                            <td>
+                                @if (pedido.estadoPedido == "Confirmado")
+                                {
+                                    <span class="badge bg-success">@pedido.estadoPedido</span>
+                                }
+                                else if (pedido.estadoPedido == "Carrito")
+                                {
+                                    <span class="badge bg-warning text-dark">Pendiente</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info text-dark">@pedido.estadoPedido</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-page="./Detalle" asp-route-id="@pedido.id" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                        Ver Detalles
+                                    </a>
+                                    @if (pedido.estadoPedido == "Pendiente" || pedido.estadoPedido == "Procesando" || pedido.estadoPedido == "Carrito" || pedido.estadoPedido == "Comprado")
+                                    {
+                                        <form method="post" asp-page-handler="Cancelar" asp-route-id="@pedido.id" onsubmit="return confirm('¿Estás seguro que deseas cancelar este pedido? Se devolverá el stock.');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3">
+                                                Cancelar
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="text-center p-5">
+                <h4 class="text-muted">No tienes pedidos aún.</h4>
+                <a asp-page="/ProductosUsuario/Index" class="btn btn-primary mt-3">Ver Productos</a>
+            </div>
+        }
+    </div>
+</div>

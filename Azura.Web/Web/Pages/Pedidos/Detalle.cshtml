@@ -1,0 +1,76 @@
+@page
+@model Web.Pages.Pedidos.DetalleModel
+@{
+    ViewData["Title"] = "Detalle del Pedido";
+}
+
+<div class="container mt-5">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h2 class="fw-bold mb-0" style="color: #203864;">Detalle del Pedido #@Model.Pedido.id</h2>
+            <p class="text-muted">Fecha: @Model.Pedido.fecha.ToString("dd/MM/yyyy HH:mm") | Estado: @Model.Pedido.estadoPedido</p>
+        </div>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+            <a asp-page="./MisPedidos" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="bi bi-arrow-left"></i> Volver a Mis Pedidos
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead style="background-color: #f8f9fa;">
+                        <tr>
+                            <th scope="col" class="border-0 rounded-start">Producto</th>
+                            <th scope="col" class="border-0 text-center">Precio Unitario</th>
+                            <th scope="col" class="border-0 text-center">Cantidad</th>
+                            <th scope="col" class="border-0 text-end rounded-end">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Detalles != null && Model.Detalles.Any())
+                        {
+                            foreach (var item in Model.Detalles)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-light rounded p-2 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                                <i class="bi bi-box text-secondary fs-4"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-0 fw-bold">@item.descripcionProducto</h6>
+                                                <small class="text-muted">Ref: @item.idProducto</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">@item.precioUnitario.ToString("C")</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-light text-dark border px-3 py-2 rounded-pill fs-6">@item.cantidad</span>
+                                    </td>
+                                    <td class="text-end fw-bold">@item.subtotal.ToString("C")</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-muted">
+                                    No hay detalles disponibles para este pedido.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot style="border-top: 2px solid #dee2e6;">
+                        <tr>
+                            <td colspan="3" class="text-end fw-bold fs-5 pt-4">Total del Pedido:</td>
+                            <td class="text-end fw-bold fs-4 pt-4" style="color: #203864;">@Model.Pedido.total.ToString("C")</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

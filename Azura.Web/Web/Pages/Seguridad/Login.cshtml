@@ -1,0 +1,50 @@
+@page
+@model Web.Pages.Seguridad.LoginModel
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<div class="usuarios-wrapper">
+    <div class="form-card" style="max-width: 500px;">
+        <div class="form-header text-center">
+            <h2 class="form-title justify-content-center">
+                <span class="form-title-icon">⚿</span> Iniciar Sesión
+            </h2>
+        </div>
+
+        <form method="post" class="usuario-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger validation-summary-custom"></div>
+
+            @if (TempData["MensajeError"] != null)
+            {
+                <div class="alert alert-danger">
+                    @TempData["MensajeError"]
+                </div>
+            }
+
+            <div class="form-group-custom mb-4">
+                <label asp-for="LoginRequest.correoElectronico" class="form-label-custom">Correo Electrónico <span>*</span></label>
+                <input asp-for="LoginRequest.correoElectronico" class="form-control input-custom" placeholder="tucorreo@ejemplo.com" />
+                <span asp-validation-for="LoginRequest.correoElectronico" class="text-danger mt-1"></span>
+            </div>
+
+            <div class="form-group-custom mb-4">
+                <label asp-for="LoginRequest.contrasena" class="form-label-custom">Contraseña <span>*</span></label>
+                <input asp-for="LoginRequest.contrasena" type="password" class="form-control input-custom" placeholder="••••••••" />
+                <span asp-validation-for="LoginRequest.contrasena" class="text-danger mt-1"></span>
+            </div>
+
+            <div class="d-grid gap-2 mt-5">
+                <button type="submit" class="btn btn-guardar btn-lg">Ingresar</button>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p class="text-muted">¿No tienes cuenta? <a asp-page="/Seguridad/Registro" class="text-primary text-decoration-none fw-bold">Regístrate aquí</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

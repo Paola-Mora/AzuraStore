@@ -1,0 +1,88 @@
+﻿@page
+@model Web.Pages.Usuarios.EditarUsuarioModel
+@{
+}
+
+<div class="usuarios-wrapper">
+    <div class="form-card">
+        <div class="form-header">
+            <h1 class="form-title">
+                <span class="form-title-icon">✎</span>
+                Editar Usuario
+            </h1>
+        </div>
+
+        <form method="post" class="usuario-form">
+            <div class="form-grid">
+                <div class="form-group-custom">
+                    <label class="form-label-custom" asp-for="usuarioResponse.nombre">
+                        Nombre <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuarioResponse.nombre" />
+                    <span class="text-danger" asp-validation-for="usuarioResponse.nombre"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom" asp-for="usuarioResponse.primerApellido">
+                        Primer Apellido <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuarioResponse.primerApellido" />
+                    <span class="text-danger" asp-validation-for="usuarioResponse.primerApellido"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom" asp-for="usuarioResponse.segundoApellido">
+                        Segundo Apellido <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuarioResponse.segundoApellido" />
+                    <span class="text-danger" asp-validation-for="usuarioResponse.segundoApellido"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom" asp-for="usuarioResponse.telefono">
+                        Teléfono <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuarioResponse.telefono" />
+                    <span class="text-danger" asp-validation-for="usuarioResponse.telefono"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom" asp-for="usuarioResponse.correo">
+                        Correo <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuarioResponse.correo" />
+                    <span class="text-danger" asp-validation-for="usuarioResponse.correo"></span>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom">Tipo de Usuario <span>*</span></label>
+                    <select asp-for="tipoUsuarioSeleccionado" class="form-select form-select-lg input-custom" asp-items="Model.tiposUsuario">
+                        <option value="">-- Seleccione un tipo de usuario --</option>
+                    </select>
+                </div>
+      
+                <div class="form-group-custom form-group-full">
+                    <label class="form-label-custom" asp-for="usuarioResponse.direccion">
+                        Dirección <span>*</span>
+                    </label>
+                    <input class="form-control form-control-lg input-custom" asp-for="usuarioResponse.direccion" />
+                    <span class="text-danger" asp-validation-for="usuarioResponse.direccion"></span>
+                </div>
+            </div>
+
+            <div class="text-danger validation-summary-custom" asp-validation-summary="All"></div>
+
+            <div class="form-actions">
+                <a class="btn btn-cancelar" asp-page="./IndexUsuarios">← Cancelar</a>
+                <button type="submit" class="btn btn-guardar">💾 Actualizar Usuario</button>
+            </div>
+
+            <input type="hidden" asp-for="usuarioResponse.id" />
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
